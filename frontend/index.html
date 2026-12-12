@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1110">
+    <title>CropCare AI | Crop Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">✳</div>
+                <div>
+                    <strong>CropCare AI</strong>
+                    <small>Crop intelligence</small>
+                </div>
+            </div>
+
+            <button class="new-chat" id="newChatButton">
+                ＋ New conversation
+            </button>
+
+            <div class="sidebar-label">YOUR ASSISTANT</div>
+
+            <div class="assistant-card">
+                <div class="online-dot"></div>
+                <div>
+                    <strong>Crop Disease AI</strong>
+                    <small>Maize disease specialist</small>
+                </div>
+            </div>
+
+            <div class="sidebar-note">
+                <span>🌱</span>
+                <p>
+                    Helping farmers make smarter crop health
+                    decisions through AI.
+                </p>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="online-dot"></span> AI model online
+            </div>
+        </aside>
+
+        <!-- MAIN AREA -->
+        <main class="main">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+                <div>
+                    <div class="mobile-brand">✳ CropCare AI</div>
+                    <span class="topbar-title">
+                        Crop Disease Assistant
+                    </span>
+                    <span class="topbar-subtitle">
+                        Your crop health companion
+                    </span>
+                </div>
+
+                <div class="system-status">
+                    <span class="online-dot"></span> System active
+                </div>
+            </header>
+
+            <!-- CHAT AREA -->
+            <section class="chat-area" id="chatArea">
+
+                <div class="welcome" id="welcome">
+                    <div class="welcome-icon">✳</div>
+
+                    <p class="welcome-eyebrow">
+                        YOUR AI CROP ASSISTANT
+                    </p>
+
+                    <h1>
+                        Let's keep your<br>
+                        <span>crops healthy.</span>
+                    </h1>
+
+                    <p class="welcome-description">
+                        Ask questions about your crops, take a picture
+                        of an affected leaf, or upload an image.
+                        I'll help you understand possible crop diseases
+                        and what you can do about them.
+                    </p>
+
+                    <div class="suggestion">
+                        <span>📷</span>
+                        <div>
+                            <strong>Take or upload a leaf picture</strong>
+                            <small>
+                                Send a clear picture showing the
+                                affected area.
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="suggestion">
+                        <span>💬</span>
+                        <div>
+                            <strong>Ask a crop-related question</strong>
+                            <small>
+                                Describe what is happening to your crops.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="messages" class="messages"></div>
+
+                <div id="typingIndicator" class="typing" hidden>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <small>CropCare AI is thinking...</small>
+                </div>
+
+            </section>
+
+            <!-- MESSAGE COMPOSER -->
+            <footer class="composer-area">
+
+                <!-- IMAGE PREVIEW -->
+                <div id="previewArea" class="preview-area" hidden>
+                    <img
+                        id="selectedPreview"
+                        alt="Selected leaf image"
+                    >
+
+                    <div class="preview-info">
+                        <strong>Image ready</strong>
+                        <small id="selectedFileName"></small>
+                    </div>
+
+                    <button
+                        id="removeImage"
+                        class="remove-image"
+                        type="button"
+                        title="Remove image"
+                    >×</button>
+                </div>
+
+                <!-- CAMERA INPUT -->
+                <input
+                    type="file"
+                    id="cameraInput"
+                    accept="image/*"
+                    capture="environment"
+                    hidden
+                >
+
+                <!-- GALLERY / COMPUTER INPUT -->
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                >
+
+                <!-- COMPOSER -->
+                <div class="composer">
+
+                    <!-- CAMERA BUTTON -->
+                    <button
+                        id="cameraButton"
+                        class="attach-button"
+                        type="button"
+                        title="Take a picture"
+                        aria-label="Take a picture"
+                    >
+                        📷
+                    </button>
+
+                    <!-- GALLERY BUTTON -->
+                    <button
+                        id="attachButton"
+                        class="attach-button"
+                        type="button"
+                        title="Choose from gallery or computer"
+                        aria-label="Choose an image"
+                    >
+                        ＋
+                    </button>
+
+                    <!-- TEXT MESSAGE -->
+                    <div class="message-input-area">
+                        <textarea
+                            id="messageInput"
+                            placeholder="Ask a question or describe what is happening to your crops..."
+                            rows="1"
+                            aria-label="Write your message"
+                        ></textarea>
+
+                        <small class="input-hint">
+                            You can send text, an image, or both.
+                        </small>
+                    </div>
+
+                    <!-- SEND BUTTON -->
+                    <button
+                        id="sendButton"
+                        class="send-button"
+                        type="button"
+                        disabled
+                        title="Send message"
+                        aria-label="Send message"
+                    >
+                        ↑
+                    </button>
+
+                </div>
+
+                <p class="disclaimer">
+                    AI predictions are estimates, not confirmed diagnoses.
+                    Consult an agricultural extension officer.
+                </p>
+
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
