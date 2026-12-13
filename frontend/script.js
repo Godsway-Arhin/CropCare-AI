@@ -3,6 +3,62 @@
 // CROPCARE AI - CHAT INTERFACE
 // ============================================
 
+// ============================================
+// MOBILE SIDEBAR CONTROLS
+// ============================================
+
+const menuButton = document.getElementById("menuButton");
+const sidebar = document.getElementById("sidebar");
+const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+function openSidebar() {
+    if (window.innerWidth > 700) return;
+
+    document.body.classList.add("sidebar-open");
+
+    menuButton.setAttribute("aria-expanded", "true");
+    menuButton.setAttribute("aria-label", "Close sidebar");
+    sidebarOverlay.setAttribute("aria-hidden", "false");
+}
+
+function closeSidebar() {
+    document.body.classList.remove("sidebar-open");
+
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open sidebar");
+    sidebarOverlay.setAttribute("aria-hidden", "true");
+}
+
+function toggleSidebar() {
+    if (document.body.classList.contains("sidebar-open")) {
+        closeSidebar();
+    } else {
+        openSidebar();
+    }
+}
+
+menuButton.addEventListener("click", toggleSidebar);
+
+sidebarOverlay.addEventListener("click", closeSidebar);
+
+// Close sidebar with Escape key.
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeSidebar();
+    }
+});
+
+// Close the mobile drawer when returning to desktop size.
+window.addEventListener("resize", () => {
+    if (window.innerWidth > 700) {
+        closeSidebar();
+    }
+});
+
+// ============================================
+// CHAT ELEMENTS
+// ============================================
+
 const cameraInput = document.getElementById("cameraInput");
 const imageInput = document.getElementById("imageInput");
 
@@ -549,7 +605,13 @@ newChatButton.addEventListener("click", () => {
 
     welcome.hidden = false;
 
+    // Close the mobile sidebar after starting a new chat.
+    closeSidebar();
+
     updateSendButton();
+
+    // Return the chat area to the top.
+    document.getElementById("chatArea").scrollTop = 0;
 });
 
 // ============================================
@@ -564,5 +626,9 @@ function scrollToBottom() {
     });
 }
 
+// ============================================
 // INITIAL STATE
+// ============================================
+
+closeSidebar();
 updateSendButton();

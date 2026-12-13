@@ -12,7 +12,7 @@
     <div class="app">
 
         <!-- SIDEBAR -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar" aria-label="Main sidebar">
             <div class="brand">
                 <div class="brand-icon">✳</div>
                 <div>
@@ -21,7 +21,7 @@
                 </div>
             </div>
 
-            <button class="new-chat" id="newChatButton">
+            <button class="new-chat" id="newChatButton" type="button">
                 ＋ New conversation
             </button>
 
@@ -36,7 +36,7 @@
             </div>
 
             <div class="sidebar-note">
-                <span>🌱</span>
+                <span>✳</span>
                 <p>
                     Helping farmers make smarter crop health
                     decisions through AI.
@@ -48,19 +48,46 @@
             </div>
         </aside>
 
+        <!-- MOBILE SIDEBAR OVERLAY -->
+        <div
+            class="sidebar-overlay"
+            id="sidebarOverlay"
+            aria-hidden="true"
+        ></div>
+
         <!-- MAIN AREA -->
         <main class="main">
 
             <!-- TOP BAR -->
             <header class="topbar">
-                <div>
-                    <div class="mobile-brand">✳ CropCare AI</div>
-                    <span class="topbar-title">
-                        Crop Disease Assistant
-                    </span>
-                    <span class="topbar-subtitle">
-                        Your crop health companion
-                    </span>
+
+                <div class="topbar-left">
+
+                    <button
+                        id="menuButton"
+                        class="menu-button"
+                        type="button"
+                        aria-label="Open sidebar"
+                        aria-expanded="false"
+                        aria-controls="sidebar"
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="topbar-heading">
+                        <div class="mobile-brand">✳ CropCare AI</div>
+
+                        <span class="topbar-title">
+                            Crop Disease Assistant
+                        </span>
+
+                        <span class="topbar-subtitle">
+                            Your crop health companion
+                        </span>
+                    </div>
+
                 </div>
 
                 <div class="system-status">
@@ -166,7 +193,6 @@
                 <!-- COMPOSER -->
                 <div class="composer">
 
-                    <!-- CAMERA BUTTON -->
                     <button
                         id="cameraButton"
                         class="attach-button"
@@ -177,7 +203,6 @@
                         📷
                     </button>
 
-                    <!-- GALLERY BUTTON -->
                     <button
                         id="attachButton"
                         class="attach-button"
@@ -188,7 +213,6 @@
                         ＋
                     </button>
 
-                    <!-- TEXT MESSAGE -->
                     <div class="message-input-area">
                         <textarea
                             id="messageInput"
@@ -202,7 +226,6 @@
                         </small>
                     </div>
 
-                    <!-- SEND BUTTON -->
                     <button
                         id="sendButton"
                         class="send-button"
